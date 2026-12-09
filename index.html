@@ -259,6 +259,13 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
 .cred-t{font-size:12.5px;line-height:1.45;color:var(--muted)}
 .cred-t a{color:var(--z);font-weight:700;text-decoration:none;white-space:nowrap}
 .cred-logo{flex:none;width:76px;height:76px;border-radius:18px;box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.pdfbtn{width:100%;margin-top:14px;min-height:54px;font-size:16.5px;background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:800}
+#pdfVars button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;font-weight:700;min-height:58px}
+#pdfVars button small{font-size:12.5px;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.pdfprev{display:grid;gap:12px;margin:12px 0}
+.pdfprev img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
+.pdfwarn{color:var(--bad);font-size:13px;min-height:18px;margin-top:4px}
+.pdfact{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;border-top:1px solid var(--line)}
 </style>
 </head><body>
 <div class="wrap">
@@ -360,6 +367,8 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
     <div id="rWarn"></div>
   </div>
   <details class="pro" id="proBox"><summary>📋 Pro přepis do Domovea</summary><div class="body" id="rPro"></div></details>
+  <button id="btnClient" class="pdfbtn">📤 Poslat klientovi (PDF)</button>
+  <div class="hint" style="margin-top:6px">Návrh rozsahu servisu pro klienta – vybrané varianty s cenami, bez interních údajů.</div>
   <button id="btnBackup" class="btn-main" style="width:100%;margin-top:14px">📤 Poslat zálohu (Disk / e-mail)</button>
   <div class="hint" style="margin-top:6px">Shrnutí všech tří variant + všechna okna s rozměry. Obhlídka zůstává i v 🗂 Archivu 30 dní.</div>
   <div style="margin-top:18px" id="wipeWrap"></div>
@@ -382,6 +391,18 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
   </div>
   <div id="povF"></div>
   <div id="povS" hidden></div>
+ </div>
+</div>
+<!-- 📤 PDF PRO KLIENTA -->
+<div class="pov" id="pdfOv" hidden role="dialog" aria-label="Poslat klientovi">
+ <div class="wrap">
+  <div class="pov-top"><div class="r1"><span style="font-size:24px">📤</span><h2>Poslat klientovi</h2><button class="pov-close btn-ghost" id="pdfClose" aria-label="Zavřít">✕</button></div></div>
+  <div style="font-weight:700;margin-bottom:6px">Které varianty poslat?</div>
+  <div class="seg" id="pdfVars"><button data-v="3">Minimum</button><button data-v="2">Optimum</button><button data-v="1">Maximum</button></div>
+  <div class="pdfwarn" id="pdfWarn"></div>
+  <div class="hint" id="pdfInfo"></div>
+  <div class="pdfprev" id="pdfPrev"></div>
+  <div class="pdfact"><button class="btn-main" id="pdfShare" style="min-height:54px;font-size:16.5px">📤 Sdílet PDF (e-mail, WhatsApp…)</button><button id="pdfDl">⬇ Jen stáhnout PDF</button></div>
  </div>
 </div>
 <div class="bar" id="bar"><div class="in" id="barIn"></div></div>
@@ -944,6 +965,187 @@ $("btnArch2").addEventListener("click",function(){goArch("list")});
 $("btnLoad").addEventListener("click",function(){$("fileLoad").value="";$("fileLoad").click()});
 $("fileLoad").addEventListener("change",function(){if(this.files&&this.files[0])loadBackup(this.files[0])});
 $("btnBackup").addEventListener("click",shareBackup);
+/* ---------- 📄 PDF pro klienta – „Návrh rozsahu servisu“ (canvas → JPEG → PDF, bez knihovny, offline) ---------- */
+var PDF_W=720,PDF_H=PDF_W*297/210,PDF_PAD=40,PDF_PX=1240,PDF_FF='system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+var PC={navy:"#1b2838",amber:"#d98a14",gold:"#f2b14a",blue:"#1e4b8f",head:"#ffd38a",mute:"#5b6b80",line:"#d9dee5",soft:"#c9d2de",dt:"#3d5a80"};
+var PDF_TEL="799 511 967",PDF_MAIL="domoveo.mm@gmail.com",PDF_TECH="Monika Řeháčková, Miroslav Kvaček";
+var SRV_TXT={kb:"Základní servis oken a balkonových dveří (seřízení a promazání kování, 3-osé vycentrování křídla)",vchod:"Základní servis vchodových dveří (včetně seřízení zámku)",posuv:"Základní servis posuvného mechanismu"};
+function pf(w,s){return w+" "+s+"px "+PDF_FF}
+function pWrap(ctx,t,maxW){var ws=String(t).split(/\s+/),L=[],cur="";ws.forEach(function(w){var x=cur?cur+" "+w:w;if(!cur||ctx.measureText(x).width<=maxW)cur=x;else{L.push(cur);cur=w}});L.push(cur);return L}
+function pRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+function pDate(t){return new Date(t||Date.now()).toLocaleDateString("cs-CZ")}
+function pIso(t){var d=new Date(t||Date.now());return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function pdfName(){return "Navrh-servisu_"+slug(S.client||"klient")+(S.city?"_"+slug(S.city):"")+"_"+pIso(S.created)+".pdf"}
+
+/* data pro PDF – jen to, co appka v rozsahu skutečně počítá; žádné interní údaje (silikon, LEPENÉ, 6+6, poznámka) */
+function pdfData(sel){
+  var sl=+(S.sleva||0),tc=typeCounts(),ok=S.items.filter(function(i){return !isOut(i)});
+  var V=[3,2,1].filter(function(k){return sel.indexOf(k)>=0}).map(function(k){
+    var p0=calc(k,0).tot,p1=sl?calc(k,sl).tot:p0,rows=[];
+    var kb=(tc.kridlo||0)+(tc.balkon||0);
+    if(kb)rows.push([SRV_TXT.kb,kb+" ks"]);
+    if(tc.vchod)rows.push([SRV_TXT.vchod,tc.vchod+" ks"]);
+    if(tc.posuv)rows.push([SRV_TXT.posuv,tc.posuv+" ks"]);
+    var ss=k<3?sealSum(k):[];
+    if(!ss.length)rows.push(["Těsnění","bez výměny"]);
+    else ss.forEach(function(p){rows.push([(k===1?"Výměna vnějšího i vnitřního těsnění":"Výměna vnějšího těsnění")+" – "+MAT[p.mat],p.Tc+" m"])});
+    var kl=klCount(k);if(kl)rows.push(["Výměna poškozených kliček",kl+" ks"]);
+    p0=Math.round(p0);p1=Math.round(p1);var pr=[];if(sl&&p1<p0)pr=[["Sleva "+sl+" % ze servisu a těsnění (cena podle ceníku "+kc(p0)+")","− "+kc(p0-p1)]];
+    return {k:k,n:SCOPE_NM[k],p0:p0,p1:p1,rows:rows,pr:pr};
+  });
+  var mats=[];ok.forEach(function(i){if(mats.indexOf(MAT[i.mat])<0)mats.push(MAT[i.mat])});
+  var com=[["Materiál",mats.join(" + ")||"–"]];
+  ["kridlo","balkon","vchod","posuv"].forEach(function(t){if(tc[t])com.push([TYPE[t],tc[t]+" ks"])});
+  var nadr=ok.filter(function(i){return nadrW(i)>130||i.troj}).map(function(i){return i.label});
+  var nar=ok.filter(function(i){return i.nar}).map(function(i){return i.label});
+  com.push(["Nadrozměr",nadr.length?nadr.join(", "):"ne"]);
+  com.push(["Vyšší náročnost",nar.length?nar.join(", "):"ne"]);
+  var sk=S.items.filter(isSkip).map(function(i){return i.label});if(sk.length)com.push(["Neprohlédnuto",sk.join(", ")]);
+  var ex=S.items.filter(function(i){return i.ex&&!isSkip(i)}).map(function(i){return i.label});if(ex.length)com.push(["Mimo zakázku",ex.join(", ")]);
+  var cl=[S.client,S.city].filter(function(x){return (x||"").trim()}).join(", ")||"–";
+  return {V:V,com:com,client:cl,date:pDate(S.created),sl:sl&&V.some(function(v){return v.pr.length})?sl:0};
+}
+
+/* řádek klíč–hodnota (hodnota vpravo, obojí se zalamuje) */
+function pKv(m,dt,dd,w,o){
+  o=o||{};var fs=o.fs||13.5,lh=fs*1.35;
+  m.font=pf(700,fs);var ddL=pWrap(m,dd,w*0.55),ddW=0;ddL.forEach(function(l){ddW=Math.max(ddW,m.measureText(l).width)});
+  m.font=pf(500,fs);var dtL=pWrap(m,dt,w-ddW-16);
+  var h=Math.max(ddL.length,dtL.length)*lh+12;
+  return {h:h,draw:function(c,x,y){
+    c.strokeStyle=PC.line;c.lineWidth=1;c.setLineDash([3,3]);c.beginPath();c.moveTo(x,y+.5);c.lineTo(x+w,y+.5);c.stroke();c.setLineDash([]);
+    c.textBaseline="top";c.fillStyle=o.bold?PC.navy:PC.dt;c.font=pf(o.bold?800:500,fs);c.textAlign="left";dtL.forEach(function(l,i){c.fillText(l,x,y+6+i*lh)});
+    c.fillStyle=PC.navy;c.font=pf(o.bold?800:700,fs);c.textAlign="right";ddL.forEach(function(l,i){c.fillText(l,x+w,y+6+i*lh)});c.textAlign="left";
+  }};
+}
+
+function pdfBlocks(D,m){
+  var CW=PDF_W-2*PDF_PAD,B=[];
+  /* hlavička + klient */
+  B.push({h:122,draw:function(c,x,y){
+    c.textBaseline="top";c.textAlign="left";
+    c.fillStyle=PC.amber;c.font=pf(700,13);c.fillText("Servis oken",x,y+4);
+    c.fillStyle=PC.navy;c.font=pf(800,29);c.fillText("Návrh rozsahu servisu",x,y+22);
+    var r=x+CW;c.textAlign="right";
+    c.fillStyle=PC.mute;c.font=pf(400,12.5);c.fillText("Oblastní technik",r,y);
+    c.fillStyle=PC.navy;c.font=pf(600,13);c.fillText(PDF_TECH,r,y+17);
+    c.font=pf(800,19);var tw=c.measureText(PDF_TEL).width;c.font=pf(500,12.5);var lw=c.measureText("Tel. ").width;
+    var pw=tw+lw+20;c.fillStyle=PC.navy;pRect(c,r-pw,y+36,pw,30,8);c.fill();
+    c.fillStyle=PC.gold;c.font=pf(800,19);c.fillText(PDF_TEL,r-10,y+41);
+    c.fillStyle=PC.soft;c.font=pf(500,12.5);c.textAlign="left";c.fillText("Tel. ",r-10-tw-lw,y+45);
+    c.textAlign="right";c.fillStyle=PC.mute;c.font=pf(400,12.5);c.fillText(PDF_MAIL,r,y+71);c.textAlign="left";
+    c.fillStyle=PC.navy;c.fillRect(x,y+92,CW,3);
+    var cx=x;[["Klient: ",D.client],["Datum obhlídky: ",D.date]].forEach(function(p){
+      c.font=pf(400,14);c.fillStyle=PC.mute;c.fillText(p[0],cx,y+108);cx+=c.measureText(p[0]).width;
+      c.font=pf(700,14);c.fillStyle=PC.navy;c.fillText(p[1],cx,y+108);cx+=c.measureText(p[1]).width+28});
+  }});
+  /* dlaždice cen vedle sebe */
+  var n=D.V.length,gap=10,tw=(CW-gap*(n-1))/n,th=D.sl?104:80;
+  B.push({h:th,draw:function(c,x,y){
+    D.V.forEach(function(v,i){var tx=x+i*(tw+gap),mx=tx+tw/2,disc=v.pr.length;
+      c.fillStyle=PC.navy;pRect(c,tx,y,tw,th,14);c.fill();c.textAlign="center";c.textBaseline="top";
+      c.fillStyle="#fff";c.font=pf(700,15);c.fillText(v.n,mx,y+12);var yy=y+33;
+      if(disc){c.fillStyle=PC.soft;c.font=pf(500,14);var o=kc(v.p0),ow=c.measureText(o).width;c.fillText(o,mx,yy);c.strokeStyle=PC.soft;c.lineWidth=1.5;c.beginPath();c.moveTo(mx-ow/2-2,yy+9);c.lineTo(mx+ow/2+2,yy+9);c.stroke();yy+=19}
+      else if(D.sl)yy+=10;
+      c.fillStyle=PC.gold;c.font=pf(800,n>2?24:27);c.fillText(kc(v.p1),mx,yy);
+      c.fillStyle=PC.soft;c.font=pf(400,11.5);c.fillText(disc?"po slevě "+D.sl+" % · vč. DPH a dopravy":"vč. DPH a dopravy",mx,yy+(n>2?29:32));
+      c.textAlign="left"});
+  }});
+  /* rozpis každé varianty pod sebou */
+  D.V.forEach(function(v){
+    var iw=CW-28,R=v.rows.map(function(r){return pKv(m,r[0],r[1],iw)}).concat(v.pr.map(function(r){return pKv(m,r[0],r[1],iw,{bold:r[2]})}));
+    var h=38+8+R.reduce(function(a,r){return a+r.h},0)+6;
+    B.push({h:h,draw:function(c,x,y){
+      c.save();pRect(c,x,y,CW,h,14);c.fillStyle="#fff";c.fill();c.clip();c.fillStyle=PC.blue;c.fillRect(x,y,CW,38);c.restore();
+      c.strokeStyle=PC.amber;c.lineWidth=1.5;pRect(c,x+.75,y+.75,CW-1.5,h-1.5,14);c.stroke();
+      c.textBaseline="middle";c.fillStyle="#fff";c.font=pf(700,15);c.textAlign="left";c.fillText(v.n+" – rozpis zakázky",x+14,y+19);
+      c.fillStyle=PC.head;c.textAlign="right";c.fillText((v.pr.length?"po slevě ":"")+kc(v.p1),x+CW-14,y+19);c.textAlign="left";
+      var yy=y+38+8;R.forEach(function(r,i){r.draw(c,x+14,yy);yy+=r.h});
+    }});
+  });
+  /* společné údaje */
+  /* společné údaje ve 2 sloupcích */
+  var half=Math.ceil(D.com.length/2),colW=(CW-28)/2,cols=[D.com.slice(0,half),D.com.slice(half)].map(function(L){return L.map(function(r){return pKv(m,r[0],r[1],colW,{fs:13})})});
+  var colH=cols.map(function(L){return L.reduce(function(a,r){return a+r.h},0)}),ch=24+Math.max(colH[0],colH[1]);
+  B.push({h:ch,draw:function(c,x,y){c.textBaseline="top";c.textAlign="left";c.fillStyle=PC.navy;c.font=pf(700,14.5);
+    c.fillText(D.V.length>1?"Společné údaje ze všech variant":"Společné údaje",x,y);
+    cols.forEach(function(L,ci){var yy=y+24,xx=x+ci*(colW+28);L.forEach(function(r){r.draw(c,xx,yy);yy+=r.h})})}});
+  return B;
+}
+
+/* rozložení na strany A4 (na výšku); co se nevejde, jde na další stranu */
+function pdfPages(sel){
+  var D=pdfData(sel),m=document.createElement("canvas").getContext("2d"),B=pdfBlocks(D,m);
+  var top=PDF_PAD,lim=PDF_H-PDF_PAD-52,gap=14,P=[[]],y=top;
+  B.forEach(function(b,i){if(i&&y+b.h>lim&&P[P.length-1].length){P.push([]);y=top+34}P[P.length-1].push({b:b,y:y});y+=b.h+gap});
+  var k=PDF_PX/PDF_W,out=[];
+  P.forEach(function(pg,pi){
+    var cv=document.createElement("canvas");cv.width=PDF_PX;cv.height=Math.round(PDF_H*k);
+    var c=cv.getContext("2d");c.fillStyle="#fff";c.fillRect(0,0,cv.width,cv.height);c.scale(k,k);
+    if(pi){c.textBaseline="top";c.textAlign="left";c.fillStyle=PC.mute;c.font=pf(500,12.5);c.fillText("Návrh rozsahu servisu – "+D.client+" (pokračování)",PDF_PAD,PDF_PAD)}
+    pg.forEach(function(e){e.b.draw(c,PDF_PAD,e.y)});
+    var fy=PDF_H-PDF_PAD-38,CW=PDF_W-2*PDF_PAD;c.fillStyle=PC.line;c.fillRect(PDF_PAD,fy,CW,1);
+    c.textBaseline="top";c.textAlign="left";c.fillStyle=PC.navy;c.font=pf(700,12.5);var t1="Ceny jsou uvedeny včetně DPH a dopravy.";c.fillText(t1,PDF_PAD,fy+10);
+    var w1=c.measureText(t1).width;c.fillStyle=PC.mute;c.font=pf(400,12.5);c.fillText(" Platba až po provedení servisu.",PDF_PAD+w1,fy+10);
+    c.fillText("Kontakt: "+PDF_TEL+" · "+PDF_MAIL,PDF_PAD,fy+27);
+    if(P.length>1){c.textAlign="right";c.fillText("strana "+(pi+1)+"/"+P.length,PDF_PAD+CW,fy+27);c.textAlign="left"}
+    out.push(cv.toDataURL("image/jpeg",0.9));
+  });
+  return {pages:out,data:D};
+}
+
+/* jednoduché PDF: 1 obrázek JPEG na stránku A4 */
+function pdfBuild(urls,title){
+  var enc=new TextEncoder(),parts=[],len=0,offs=[];
+  function add(x){if(typeof x==="string")x=enc.encode(x);parts.push(x);len+=x.length}
+  function obj(n,f){offs[n]=len;add(n+" 0 obj\n");f();add("\nendobj\n")}
+  function hex(s){var h="FEFF";for(var i=0;i<s.length;i++)h+=("000"+s.charCodeAt(i).toString(16).toUpperCase()).slice(-4);return "<"+h+">"}
+  add("%PDF-1.4\n");add(new Uint8Array([37,226,227,207,211,10]));
+  var N=urls.length,kids=[];for(var i=0;i<N;i++)kids.push((4+3*i)+" 0 R");
+  obj(1,function(){add("<< /Type /Catalog /Pages 2 0 R >>")});
+  obj(2,function(){add("<< /Type /Pages /Kids ["+kids.join(" ")+"] /Count "+N+" >>")});
+  obj(3,function(){add("<< /Title "+hex(title)+" /Producer "+hex("ObhlídkaPROFI")+" >>")});
+  urls.forEach(function(u,i){
+    var b=atob(u.slice(u.indexOf(",")+1)),J=new Uint8Array(b.length);for(var j=0;j<b.length;j++)J[j]=b.charCodeAt(j);
+    var cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q",p=4+3*i;
+    obj(p,function(){add("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 "+(p+1)+" 0 R >> >> /Contents "+(p+2)+" 0 R >>")});
+    obj(p+1,function(){add("<< /Type /XObject /Subtype /Image /Width "+PDF_PX+" /Height "+Math.round(PDF_H*PDF_PX/PDF_W)+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+J.length+" >>\nstream\n");add(J);add("\nendstream")});
+    obj(p+2,function(){add("<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream")});
+  });
+  var n=4+3*N,xo=len,x="xref\n0 "+n+"\n0000000000 65535 f \n";
+  for(var k=1;k<n;k++)x+=String(offs[k]).padStart(10,"0")+" 00000 n \n";
+  add(x+"trailer\n<< /Size "+n+" /Root 1 0 R /Info 3 0 R >>\nstartxref\n"+xo+"\n%%EOF\n");
+  var out=new Uint8Array(len),o=0;parts.forEach(function(p){out.set(p,o);o+=p.length});return out;
+}
+
+/* dialog „Poslat klientovi“ */
+var pdfSel=[],pdfCur=null;
+function pdfRender(){
+  Array.prototype.forEach.call($("pdfVars").querySelectorAll("button"),function(b){var k=+b.dataset.v;b.setAttribute("aria-pressed",String(pdfSel.indexOf(k)>=0));b.innerHTML=SCOPE_NM[k]+'<small>'+kc(calc(k,0).tot)+'</small>'});
+  var r=pdfPages(pdfSel);pdfCur={bytes:pdfBuild(r.pages,"Návrh rozsahu servisu – "+r.data.client),name:pdfName()};
+  $("pdfInfo").innerHTML=esc(pdfCur.name)+" · "+r.pages.length+" "+plural(r.pages.length,"strana","strany","stran")+(r.data.sl?'<br><b>Je zapnutá sleva '+r.data.sl+' %</b> – v PDF bude cena podle ceníku i cena po slevě.':'');
+  var pv=$("pdfPrev");pv.innerHTML="";r.pages.forEach(function(u,i){var im=el("img");im.src=u;im.alt="Náhled PDF, strana "+(i+1);pv.appendChild(im)});
+}
+function pdfOpen(){
+  if(!S||!allOffers().length){toast("V zakázce není žádná položka");return}
+  var sc=+(S.scope||1);pdfSel=[sc>=1&&sc<=3?sc:1];$("pdfWarn").textContent="";
+  $("pdfOv").hidden=false;$("pdfOv").scrollTop=0;pdfRender();
+}
+function pdfDl(){var u=URL.createObjectURL(new Blob([pdfCur.bytes],{type:"application/pdf"})),a=document.createElement("a");a.href=u;a.download=pdfCur.name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove()},1500);toast("PDF staženo: "+pdfCur.name)}
+function pdfShare(){
+  if(!pdfCur)return;
+  try{var f=new File([pdfCur.bytes],pdfCur.name,{type:"application/pdf"});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Návrh rozsahu servisu oken"}).then(function(){toast("PDF odesláno")},function(e){if(!e||e.name!=="AbortError")pdfDl()});return}
+  }catch(e){}
+  pdfDl();
+}
+$("pdfVars").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var k=+b.dataset.v,i=pdfSel.indexOf(k);
+  if(i>=0&&pdfSel.length===1){$("pdfWarn").textContent="Aspoň jedna varianta musí zůstat vybraná.";return}
+  $("pdfWarn").textContent="";if(i>=0)pdfSel.splice(i,1);else pdfSel.push(k);pdfRender()});
+$("pdfClose").addEventListener("click",function(){$("pdfOv").hidden=true});
+$("pdfShare").addEventListener("click",pdfShare);
+$("pdfDl").addEventListener("click",function(){if(pdfCur)pdfDl()});
+$("btnClient").addEventListener("click",pdfOpen);
 if(S&&!S.demo&&S.items&&S.items.length){if(!S.id){S.id="o"+(S.created||Date.now());save(KEY,S)}if(!archLoad().some(function(e){return e.id===S.id}))archPut()}
 
 /* wake lock (optional) */
