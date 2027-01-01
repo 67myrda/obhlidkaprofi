@@ -148,8 +148,8 @@ pre.note{white-space:pre-wrap;font:inherit;font-size:14px;background:var(--bg);b
 .say .v{font-weight:800;-webkit-text-stroke:.3px currentColor}
 .say .m{font-size:14px;color:var(--muted)}
 .tier.t3 .say .v,.tier.t3 .say li::before{color:var(--bad)} .tier.t2 .say .v,.tier.t2 .say li::before{color:var(--mid)} .tier.t1 .say .v,.tier.t1 .say li::before{color:var(--z)}
-#segScope button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;font-weight:700;min-height:58px}
-#segScope button small{font-size:12.5px;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+#segScope button,#segOziv button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;line-height:1.15;font-weight:700;min-height:58px}
+#segScope button small,#segOziv button small{font-size:12.5px;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
 .freebox{margin:8px 0;padding:10px 12px;border-radius:10px;background:var(--bad-bg);color:var(--bad);border:2px solid var(--bad);font-size:14.5px;line-height:1.4}
 .freebox .big{font-size:17px;-webkit-text-stroke:.3px currentColor}
 .freebox span{color:var(--fg);font-size:13.5px}
@@ -361,6 +361,7 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
   <div class="total">
     <div class="lbl">Rozsah zakázky</div>
     <div class="seg" id="segScope" style="margin:8px 0 10px"><button data-v="3">Minimum</button><button data-v="2">Optimum</button><button data-v="1">Maximum</button></div>
+    <div id="ozivWrap" hidden><div class="lbl">Těsnění v Minimu</div><div class="seg" id="segOziv" style="margin:6px 0 12px" aria-label="Oživení těsnění v Minimu"><button data-v="0">Jen servis</button><button data-v="1">Servis + oživení</button></div></div>
     <div class="totrow"><div class="lbl">Celkem podle ceníku vč. dopravy</div><div class="mini" id="segSleva" aria-label="úprava ceny"><button data-v="0">0</button><button data-v="5">5</button><button data-v="10">10</button></div></div>
     <div class="num" id="rTotal">0 Kč</div>
     <div class="sm" id="rTotalSub"></div>
@@ -413,7 +414,7 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
 "use strict";
 var KEY="obhlidka.v1", CKEY="obhlidka.cenik.v3";
 var CAT=[
- {g:"Doprava",i:[["doprava","Dopravné (1× za zakázku)",800,""]]},
+ {g:"Doprava",i:[["doprava","Dopravné (1× za zakázku)",880,""]]},
  {g:"Základní servis",i:[["kridlo","Okenní křídlo",495,""],["balkon","Balkonové křídlo / dveře",681,""],["vchod","Vchodové dveře",898,"vč. seřízení zámku"],["posuv","Posuvné dveře",1702,""]]},
  {g:"Výměna těsnění (za metr a stranu)",i:[["t_drevo","Eurookna (dřevo)",243,"vč. materiálu a práce"],["t_plast","Plastová okna",243,"vyžaduje se fotka rohu rámu · hliník zatím jako plast"],["t_oziv","Oživení těsnění",200,"za kus křídla, ne za metr"]]},
  {g:"Panty a závěsy",i:[["p_pvc","Pant spodní PVC okno",1485,"křídlo + rám + krytky · bez L/P, max. 1× foto"],["p_aubi","Pant spodní AUBI",2320,"závěs s ozubeným kolem · max. 1× foto závěsu"],["p_roto","Pant spodní ROTO UNI",1485,"náhrada, nelze-li zajistit stejný závěs · u starého kování 2× foto"],["p_sklop","Pant spodní ke sklopnému křídlu",495,"1× foto pantu"],["p_euro","Pant spodní EURO",1702,"nutno určit L/P a 2× foto závěsu"],["p_horni","Pant horní",1485,"jen otevíratelné okno · L/P a foto závěsu a rám. uzávěru"],["p_stred","Pant střední s čepem",1176,"1× foto rámového uzávěru"],["z_stred","Závěs střední přítlačný",743,"Maco nebo Roto · univerzální"],["p_vchod","Pant pro vchodové dveře",1702,"foto víčka (Simonswerk, Dr. Hahn, Jocker) + tloušťka rámu"]]},
@@ -444,6 +445,7 @@ function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var cenik=Object.assign({},DEF_CENIK,load(CKEY,{}));
 (function(){try{var mk=CKEY+".mig800";if(!localStorage.getItem(mk)){if(+cenik.doprava===400){cenik.doprava=DEF_CENIK.doprava;save(CKEY,cenik)}localStorage.setItem(mk,"1")}}catch(e){}})(); // 20.11.2026: dopravné 400 → 800 (přepíše starou uloženou hodnotu)
 (function(){try{var mk=CKEY+".c2027";if(!localStorage.getItem(mk)){var O={kridlo:450,balkon:619,vchod:816,posuv:1547,t_plast:221,t_drevo:197,p_pvc:1350,p_aubi:2109,p_roto:1350,p_sklop:450,p_euro:1547,p_horni:1350,p_stred:1069,z_stred:675,p_vchod:1547,r_roh:1013,r_zadni:1350,r_wh:1069,r_hok:900,r_prodl:591,u_maly:141,u_velky:450,u_protikus:1069,u_zabrana:950,u_snapper:534,n_nuzky:2756,n_prev_ok:2756,n_prev_bal:2756,n_prev_vch:6891,n_prev_hak:7734,n_sada:1828,klicka:450,k_zamyk:1350,k_obou:2756,k_hlinik:2475,k_posuv:2109,k_posuv_a:6328,k_vchod:2391,k_madlo:478,x_kridlo:5670,x_balkon:6350,x_zvednuti:1520},ch=false;Object.keys(O).forEach(function(k){if(+cenik[k]===O[k]){cenik[k]=DEF_CENIK[k];ch=true}});if(ch)save(CKEY,cenik);localStorage.setItem(mk,"1")}}catch(e){}})(); // 1.1.2027: ceník Domoveo 2027; přepíše jen uložené staré ceníkové hodnoty, vlastní úpravy zůstanou
+(function(){try{var mk=CKEY+".mig880";if(!localStorage.getItem(mk)){if(+cenik.doprava===800){cenik.doprava=DEF_CENIK.doprava;save(CKEY,cenik)}localStorage.setItem(mk,"1")}}catch(e){}})(); // 1.1.2027: dopravné 800 → 880
 var S=load(KEY,null); // {client,city,typ,items:[],scope,sleva,created}
 var view="start", editId=null, draft=null;
 
@@ -482,9 +484,13 @@ function offers(it){
 function rate(o){
   if(o.kind==="servis")return cenik[o.type]*o.n;
   if(o.kind==="klicka")return cenik.klicka*o.n;
+  if(o.kind==="oziv")return (+cenik.t_oziv)*o.n;
   return (+cenik[o.mat==="drevo"?"t_drevo":"t_plast"])*o.m;
 }
-function isDisc(o){return o.kind==="servis"||o.kind==="tes"}
+function isDisc(o){return o.kind==="servis"||o.kind==="tes"||o.kind==="oziv"}
+/* oživení těsnění: jen v Minimu, jen když je zapnuté; počítá se za každé křídlo v základním servisu */
+function ozN(k){return k===3&&S.oziv?allOffers().reduce(function(a,o){return a+(o.kind==="servis"?o.n:0)},0):0}
+function scDesc(k){return k===3&&S.oziv?"základní servis + oživení těsnění u všech křídel":SCOPE_DESC[k]}
 function allOffers(){var L=[];(S.items||[]).forEach(function(it){L=L.concat(offers(it))});return L}
 function worst(it){if(isSkip(it))return 0;var c=it.c||{},m=1;CHECKS.forEach(function(k){if(c[k.k]>m)m=c[k.k]});return m}
 /* součet těsnění k výměně v rozsahu sc, po materiálech; celkem zaokrouhleno NAHORU na celé metry */
@@ -498,7 +504,7 @@ function sealSum(sc){
     });
     var T=L+N;if(T<1e-6)return;
     var oc=Math.ceil(So-1e-9),ic=Math.ceil(Si-1e-9),half=0,Tc;
-    /* Maximum: firemní appka bere jednu délku a při „vnější i vnitřní“ ji zdvojí → zadává se delší strana, zaokrouhlená nahoru */
+    /* Maximum: 2× delší strana, zaokrouhlená nahoru. Do Domovea se zadává celý součet za obě strany (potvrdil Myrda 1. 1. 2027) */
     if(sc===1){half=Math.max(oc,ic);Tc=2*half}else Tc=oc;
     var lc=Math.min(Tc,Math.ceil(L-1e-9));
     out.push({mat:mt,T:T,Tc:Tc,half:half,oc:oc,ic:ic,lep:lc,nel:Tc-lc});
@@ -508,6 +514,7 @@ function sealSum(sc){
 function calc(k,sl){
   if(sl==null)sl=S.sleva||0;
   var L=allOffers().filter(function(o){return o.kind!=="tes"&&inScope(o,k)});
+  var oz=ozN(k);if(oz)L.push({kind:"oziv",n:oz});
   var sub=L.reduce(function(a,o){return a+rate(o)*(isDisc(o)?(1-sl/100):1)},0);
   var tes=0;sealSum(k).forEach(function(p){tes+=p.Tc*(+cenik[p.mat==="drevo"?"t_drevo":"t_plast"])});
   sub+=tes*(1-sl/100);
@@ -520,7 +527,7 @@ function scopeLines(sc){
   ["kridlo","balkon","vchod","posuv"].forEach(function(t){if(tc[t])parts.push(TYPE_PL[t]+' <b class="n">'+tc[t]+' ks</b>')});
   out.push('<b class="v">Základní servis</b>: '+(parts.join(" · ")||"–")+(ex?' <span class="m">· vybraná okna</span>':' <span class="m">· všechna okna</span>'));
   var ss=sealSum(sc);
-  if(!ss.length)out.push('<b class="v">Těsnění</b>: <span class="m">bez výměny · ošetřit silikonem</span>');
+  if(!ss.length){var oz=ozN(sc);out.push(oz?'<b class="v">Oživení těsnění</b>: <b class="n">'+oz+' '+plural(oz,"křídlo","křídla","křídel")+'</b> <span class="m">· bez výměny</span>':'<b class="v">Těsnění</b>: <span class="m">bez výměny · ošetřit silikonem</span>')}
   else{
     ss.forEach(function(p){out.push('<b class="v">Vyměnit '+(sc===1?"vnější i vnitřní":"vnější")+' těsnění</b> – '+MAT[p.mat]+': <b class="n">'+p.Tc+' m</b>'+(sc===1?' <span class="m">('+p.half+'+'+p.half+')</span>':''))});
     if(sc===2)out.push('<b class="v">Vnitřní těsnění</b>: <span class="m">bez výměny · ošetřit silikonem</span>');
@@ -772,15 +779,17 @@ function renderRes(){
   var sc=+(S.scope||1);if(!(sc>=1&&sc<=3))sc=1;
   setSeg("segScope",sc);setSeg("segSleva",sl);
   [3,2,1].forEach(function(k){var bt=$("segScope").querySelector('button[data-v="'+k+'"]');if(bt)bt.innerHTML=SCOPE_NM[k]+'<small>'+kc(calc(k).tot)+'</small>'});
+  $("ozivWrap").hidden=sc!==3;setSeg("segOziv",S.oziv?1:0);
+  if(sc===3){var ozk=!!S.oziv;[0,1].forEach(function(v){S.oziv=!!v;var bt=$("segOziv").querySelector('button[data-v="'+v+'"]');if(bt)bt.innerHTML=(v?"Servis + oživení":"Jen servis")+"<small>"+kc(calc(3).tot)+"</small>"});S.oziv=ozk}
   var tiers=$("rTiers");tiers.innerHTML="";
   var t=el("div","tier t1");
-  t.innerHTML='<div class="th"><div>'+SCOPE_NM[sc]+' – co zahrnuje<small>'+SCOPE_DESC[sc]+'</small></div></div>';
+  t.innerHTML='<div class="th"><div>'+SCOPE_NM[sc]+' – co zahrnuje<small>'+scDesc(sc)+'</small></div></div>';
   var ul=el("ul","say");scopeLines(sc).forEach(function(x){ul.appendChild(el("li","",x))});t.appendChild(ul);tiers.appendChild(t);
   if(excl.length)tiers.appendChild(el("div","skipnote","Mimo zakázku (nezapočítáno): "+esc(excl.join(", "))));
   if(skipped.length)tiers.appendChild(el("div","skipnote","Neprohlédnuto (nezapočítáno): "+esc(skipped.join(", "))));
   var cur=calc(sc),tot=cur.tot,sub=cur.sub;
   $("rTotal").textContent=kc(tot);
-  $("rTotalSub").textContent=cur.L.length?(SCOPE_DESC[sc]+" · služby "+kc(sub)+" + dopravné "+kc(cenik.doprava)):"Žádná položka.";
+  $("rTotalSub").textContent=cur.L.length?(scDesc(sc)+" · služby "+kc(sub)+" + dopravné "+kc(cenik.doprava)):"Žádná položka.";
   var wr=[];if(sl)wr.push("Je zapnutá sleva "+sl+" % (servis a těsnění)");
   var chg=[];CAT.forEach(function(g){g.i.forEach(function(x){if(+cenik[x[0]]!==x[2])chg.push(x[1]+" "+kc(+cenik[x[0]])+" (ceník "+kc(x[2])+")")})});
   if(chg.length)wr.push("Upravený ceník: "+chg.join(", "));
@@ -789,6 +798,7 @@ function renderRes(){
   wipeBtn();
 }
 bindSeg("segScope",function(v){S.scope=+v;persist();renderRes()});
+bindSeg("segOziv",function(v){S.oziv=+v===1;persist();renderRes()});
 bindSeg("segSleva",function(v){S.sleva=+v;persist();renderRes()});
 function renderPro(sc){
   var box=$("rPro"),h="",ok=S.items.filter(function(i){return !isOut(i)});
@@ -797,11 +807,11 @@ function renderPro(sc){
   var tc=typeCounts();
   ["kridlo","balkon","vchod","posuv"].forEach(function(t){if(tc[t])h+='<div class="kv"><span>'+TYPE[t]+'</span><b class="num">'+tc[t]+'<small> ks</small></b></div>'});
   var ss=sealSum(sc);
-  if(!ss.length)h+='<div class="kv"><span>Těsnění</span><b>bez výměny</b></div>';
+  if(!ss.length){var oz=ozN(sc);h+=oz?'<div class="kv"><span>Oživení těsnění</span><b class="num">'+oz+'<small> ks</small></b></div>':'<div class="kv"><span>Těsnění</span><b>bez výměny</b></div>'}
   else{
     ss.forEach(function(p){
       h+='<div class="kv"><span>Těsnění – '+MAT[p.mat]+' → kolonka Těsnění</span><b>'+SIDE_NM[sc===1?"both":"out"]+'<br><span class="num">'+p.Tc+'<small> m</small></span>'+(sc===1?' <span class="half">('+p.half+'+'+p.half+')</span>':'')+'</b></div>';
-      if(sc===1)h+='<div class="dbl">⚠ Do firemní appky zadej <b>'+p.half+' m</b> (jedna strana) – u „Vnější i vnitřní“ ji appka sama zdvojí'+(p.oc!==p.ic?' <span class="m">· skutečně vnější '+p.oc+' m, vnitřní '+p.ic+' m</span>':'')+'.</div>';
+      if(sc===1)h+='<div class="dbl">⚠ Do Domovea zadej <b>celých '+p.Tc+' m</b> (vnější + vnitřní dohromady) – appka už metry sama nenásobí'+(p.oc!==p.ic?' <span class="m">· skutečně vnější '+p.oc+' m, vnitřní '+p.ic+' m</span>':'')+'.</div>';
     });
   }
   var needs=ok.filter(function(i){return (i.need||"").trim()}).map(function(i){return i.label+": "+i.need.trim().replace(/\s*\n\s*/g,", ")});
@@ -865,7 +875,7 @@ function noteText(){
   ["kridlo","balkon","vchod","posuv"].forEach(function(t){if(tc[t])parts.push(TYPE_PL[t]+" "+tc[t]+" ks")});
   L.push("Základní servis: "+(parts.join(", ")||"–"));
   var ss=sealSum(sc);
-  if(!ss.length)L.push("Těsnění: bez výměny (ošetřit silikonem)");
+  if(!ss.length){var oz=ozN(sc);L.push(oz?"Oživení těsnění: "+oz+" ks (všechna křídla), bez výměny":"Těsnění: bez výměny (ošetřit silikonem)")}
   else{
     ss.forEach(function(p){L.push("Výměna "+(sc===1?"vnějšího i vnitřního":"vnějšího")+" těsnění – "+MAT[p.mat]+": "+p.Tc+" m"+(sc===1?" ("+p.half+"+"+p.half+")":""));L.push((ss.length>1?MAT[p.mat].toUpperCase()+": ":"")+"LEPENÉ "+p.lep+" M · NELEPENÉ "+p.nel+" M")});
     if(sc===2)L.push("Vnitřní těsnění: bez výměny (ošetřit silikonem)");
@@ -935,7 +945,7 @@ function itemLine(i){
 }
 function backupText(){
   var L=["ObhlídkaPROFI – záloha obhlídky","Klient: "+(S.client||"–")+(S.city?" · "+S.city:"")+" · obhlídka "+fmtD(S.created||Date.now()),"","VARIANTY (vč. dopravného):"];
-  [3,2,1].forEach(function(k){L.push("• "+SCOPE_NM[k]+": "+kc(scopeTotal(k))+" ("+SCOPE_DESC[k]+")"+(+(S.scope||1)===k?"  ← zvoleno na místě":""))});
+  [3,2,1].forEach(function(k){L.push("• "+SCOPE_NM[k]+": "+kc(scopeTotal(k))+" ("+scDesc(k)+")"+(+(S.scope||1)===k?"  ← zvoleno na místě":""))});
   if(S.sleva)L.push("  (se slevou "+S.sleva+" % na servis a těsnění)");
   L.push("","OKNA:");S.items.forEach(function(i){L.push(itemLine(i))});
   L.push("","POZNÁMKA PRO TECHNIKA (rozsah "+SCOPE_NM[+(S.scope||1)]+"):",noteText(),"","Načtení: ObhlídkaPROFI → úvod → „Načíst ze zálohy“ → vyberte tento soubor.","",MARK,JSON.stringify(S));
@@ -988,7 +998,7 @@ function pdfData(sel){
     if(tc.vchod)rows.push([SRV_TXT.vchod,tc.vchod+" ks"]);
     if(tc.posuv)rows.push([SRV_TXT.posuv,tc.posuv+" ks"]);
     var ss=k<3?sealSum(k):[];
-    if(!ss.length)rows.push(["Těsnění","bez výměny"]);
+    if(!ss.length){var oz=ozN(k);if(oz)rows.push(["Oživení těsnění u všech křídel",oz+" ks"]);else rows.push(["Těsnění","bez výměny"])}
     else ss.forEach(function(p){rows.push([(k===1?"Výměna vnějšího i vnitřního těsnění":"Výměna vnějšího těsnění")+" – "+MAT[p.mat],p.Tc+" m"])});
     var kl=klCount(k);if(kl)rows.push(["Výměna poškozených kliček",kl+" ks"]);
     p0=Math.round(p0);p1=Math.round(p1);var pr=[];if(sl&&p1<p0)pr=[["Sleva "+sl+" % ze servisu a těsnění (cena podle ceníku "+kc(p0)+")","− "+kc(p0-p1)]];
