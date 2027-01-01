@@ -266,10 +266,32 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
 .pdfprev img{display:block;width:100%;height:auto;background:#fff;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .pdfwarn{color:var(--bad);font-size:13px;min-height:18px;margin-top:4px}
 .pdfact{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;border-top:1px solid var(--line)}
+/* ---------- ❓ Návod + tlačítka v horní liště ---------- */
+.btn-top{min-height:44px;min-width:44px;padding:0 10px;font-size:16px;line-height:1;font-weight:800;background:transparent;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn-top[hidden]{display:none}
+.btn-top b{color:var(--accent);font-size:18px}
+.btn-top span{font-weight:600;font-size:15px}
+@media (max-width:579px){.btn-top span,#btnBackTop .bt{display:none}header.top{gap:6px}header.top h1{font-size:17.5px}header.top .dot{display:none}#btnBackTop{min-width:44px;padding:0 10px;min-height:44px;font-size:20px}}
+.nv-q{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:19px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.nv-h{display:block;font-size:18px;margin-bottom:6px}
+.nv ol,.nv ul{margin:0;padding-left:22px}.nv li{margin:6px 0;font-size:15.5px;line-height:1.45}
+.nv-s{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--muted)}.nv-s b{color:var(--fg)}
+.nv details.pro summary{font-size:16.5px;display:flex;align-items:center;gap:8px;min-height:50px}
+.nv details.pro summary::after{content:"▾";margin-left:auto;color:var(--muted)}
+.nv details.pro[open] summary::after{content:"▴"}
+.nv summary em{display:none;font-style:normal;font-size:12px;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.nv details.here summary em{display:inline-block}
+.nv .body p{margin:0 0 10px;font-size:15.5px;line-height:1.5}.nv .body p:last-child{margin-bottom:2px}
+.nv .body a{color:var(--z);font-weight:700}
+.nv .dbl{margin:2px 0 12px;font-size:15px;line-height:1.45}
+.nv table{width:100%;border-collapse:collapse;margin:2px 0 12px;font-size:14.5px;line-height:1.35}
+.nv th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:4px 8px 6px 0;vertical-align:bottom;border-bottom:1px solid var(--line)}
+.nv td{padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.nv .m{color:var(--muted);font-size:13px}
 </style>
 </head><body>
 <div class="wrap">
-<header class="top"><span class="dot"></span><h1><span id="hTitle">Obhlídka<span class="profi">PROFI</span></span><small id="hSub">servis oken · Domoveo</small></h1><button id="btnBackTop" class="btn-ghost" hidden>← Zpět</button><button id="btnPostup" class="btn-lb" aria-label="Postup prohlídky" title="Postup prohlídky">🛟</button></header>
+<header class="top"><span class="dot"></span><h1><span id="hTitle">Obhlídka<span class="profi">PROFI</span></span><small id="hSub">servis oken · Domoveo</small></h1><button id="btnBackTop" class="btn-ghost" aria-label="Zpět" hidden>← <span class="bt">Zpět</span></button><button id="btnNavod" class="btn-top" aria-label="Návod k appce" title="Návod k appce"><b>?</b><span>Návod</span></button><button id="btnCenikTop" class="btn-top" aria-label="Ceník" title="Ceník"><b>Kč</b><span>Ceník</span></button><button id="btnPostup" class="btn-lb" aria-label="Postup prohlídky" title="Postup prohlídky">🛟</button></header>
 
 <!-- VIEW: start -->
 <section id="vStart" hidden>
@@ -392,6 +414,101 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
   </div>
   <div id="povF"></div>
   <div id="povS" hidden></div>
+ </div>
+</div>
+<!-- ❓ NÁVOD (overlay, nemění rozpracovanou obhlídku) -->
+<div class="pov nv" id="navOv" hidden role="dialog" aria-label="Návod k appce">
+ <div class="wrap">
+  <div class="pov-top"><div class="r1"><span class="nv-q">?</span><h2>Návod k appce</h2><button class="pov-close btn-ghost" id="navClose" aria-label="Zavřít">✕</button></div></div>
+  <div class="card nv-k">
+   <b class="nv-h">V kostce</b>
+   <ol>
+    <li><b>Začít obhlídku.</b> Stačí příjmení.</li>
+    <li><b>Okno po okně:</b> místnost, typ, materiál, kontroly, počet křídel, šířka × výška. Pak <i>Uložit + další</i>.</li>
+    <li><b>Výsledek →</b> vyber Minimum, Optimum, nebo Maximum.</li>
+    <li><b>Klientovi</b> ukaž cenu, nebo pošli PDF.</li>
+    <li><b>Modrý box „Pro přepis do Domovea“</b> opiš tak, jak je. Nic nepřepočítávej.</li>
+    <li><b>Pošli zálohu</b> na Disk nebo e-mail.</li>
+   </ol>
+   <p class="nv-s"><b>?</b> = jak ovládat appku · <b>Kč</b> = ceník · <b>🛟</b> = co dělat a říkat u klienta. Všechna tři otevřeš odkudkoli a rozepsané okno zůstane, jak bylo.</p>
+  </div>
+
+  <details class="pro" data-v="edit"><summary>✏️ Zápis okna<em>tady jsi</em></summary><div class="body">
+   <p><b>Jeden zápis = jedno celé okno</b> i s rámem, ať má křídel kolik chce. Máš víc úplně stejných oken? Zapiš jedno a zvyš <i>Počet stejných kusů</i>.</p>
+   <p><b>Typ</b> určuje cenu servisu, <b>materiál</b> řádek pro těsnění.</p>
+   <p><b>Kontroly 1–5:</b> vlevo v pořádku, uprostřed opotřebené, vpravo špatné. Stačí vyplnit jednu. Omyl zrušíš druhým ťuknutím.</p>
+   <div class="dbl"><b>Pozor, hodnocení nemění cenu.</b> Je to podklad pro rozhovor s klientem. Jediná výjimka: klika <b>Poškozená</b> přidá do Optima a Maxima výměnu kličky.</div>
+   <p><b>Lepené × nelepené:</b> cenu nemění, ale technik podle toho ví, co ho čeká. Lepené rozumnou silou nevytáhneš. Nové okno začíná jako <b>nelepené</b>, po <i>Uložit + další</i> se přenese poslední volba.</p>
+   <p><b>Poznámka pro technika:</b> co má vědět navíc. Samotné hodnocení kontrol se do textu pro technika nepřenáší, důležitou závadu sem napiš slovy.</p>
+   <p><b>Potřebný materiál:</b> díly navíc (pant, nůžky, převodovka…). Appka je <b>nepočítá do ceny</b>, jen je červeně připomene pro Volnou položku. Cenu dílu najdeš pod <b>Kč</b>.</p>
+   <p><b>Neprohlédnuto → další:</b> k oknu ses nedostal(a). Zůstane v seznamu, ale nepočítá se. Tlačítko vidíš, dokud nevyplníš první kontrolu.</p>
+  </div></details>
+
+  <details class="pro" data-v="mer"><summary>📏 Měření a počet křídel</summary><div class="body">
+   <p><b>Měř celý rám</b>, ne křídlo. V centimetrech. Číslo nad 500 appka bere jako milimetry a sama ho převede.</p>
+   <p><b>Počet křídel</b> = kolik částí má tohle jedno okno. Dvoukřídlé okno = <b>2</b>, servis se pak počítá dvakrát.</p>
+   <table><tr><th>Dvoukřídlé okno 150 × 150 cm</th><th>Vnější těsnění</th><th>Vnitřní těsnění</th></tr>
+    <tr><td><b>Pevný sloupek</b><br>uprostřed po otevření zůstane příčka</td><td>9 m</td><td>9 m</td></tr>
+    <tr><td><b>Štulp</b><br>po otevření obou křídel je otvor úplně volný</td><td>6 m</td><td>9 m</td></tr></table>
+   <p>Pod rozměry hned vidíš spočítané metry. Když vypadají divně, zkontroluj počet křídel.</p>
+   <p><b>Nadrozměr</b> (křídlo širší než 130 cm nebo těžké trojsklo) a <b>vyšší náročnost</b> appka jen vypíše pro Domoveo. Cenu v Obhlídce nemění.</p>
+  </div></details>
+
+  <details class="pro" data-v="list"><summary>📋 Seznam oken<em>tady jsi</em></summary><div class="body">
+   <p><b>Ťuknutím na okno</b> ho otevřeš a upravíš.</p>
+   <p><b>✓ vpravo</b> = okno je v zakázce. Ťuknutím ho vyřadíš (✕): zůstane zapsané, ale nepočítá se servis ani těsnění.</p>
+   <p><b>Stav 1 / 2 / 3</b> = nejhorší hodnocení u toho okna.</p>
+   <p><b>⚠ chybí rozměr:</b> dokud ho nedoplníš, appka tě k výsledku nepustí.</p>
+   <p><b>Nový klient:</b> dole <i>Smazat obhlídku</i>. Neboj, stará zůstane 30 dní v Archivu.</p>
+  </div></details>
+
+  <details class="pro" data-v="res"><summary>🧮 Výsledek: Minimum, Optimum, Maximum<em>tady jsi</em></summary><div class="body">
+   <table><tr><th>Rozsah</th><th>Co je v ceně</th></tr>
+    <tr><td><b>Minimum</b></td><td>základní servis všech křídel. Přepínačem přidáš <b>oživení těsnění</b> (za každé křídlo).</td></tr>
+    <tr><td><b>Optimum</b></td><td>servis + nové <b>vnější</b> těsnění + poškozené kličky</td></tr>
+    <tr><td><b>Maximum</b></td><td>servis + nové <b>vnější i vnitřní</b> těsnění + poškozené kličky</td></tr></table>
+   <div class="dbl"><b>Těsnění se počítá u všech oken v zakázce</b>, i když má některé hodnocení „Pružné“.</div>
+   <p><b>Nová obhlídka začíná na Maximu.</b> Platí to, co svítí oranžově: podle toho se mění cena, přepis i poznámka.</p>
+   <p><b>Malá tlačítka 0 / 5 / 10</b> = sleva v procentech na servis, těsnění a oživení. Na dopravné a kličky ne.</p>
+   <p><b>Dopravné</b> se připočte jednou za zakázku.</p>
+   <p><b>Komponent ve stavu 3:</b> ťukni na to číslo a uvidíš, co a na kterém okně.</p>
+  </div></details>
+
+  <details class="pro" data-v="pre"><summary>🟦 Přepis do Domovea</summary><div class="body">
+   <p>Nejdřív vyber rozsah, pak otevři modrý box a opisuj řádek po řádku.</p>
+   <table><tr><th>Rozsah</th><th>Kolonka Těsnění</th><th>Metry</th></tr>
+    <tr><td><b>Minimum</b></td><td>nic se nemění</td><td>žádné<br><span class="m">oživení se počítá na kusy křídel</span></td></tr>
+    <tr><td><b>Optimum</b></td><td>Vnější</td><td>např. <b>28 m</b></td></tr>
+    <tr><td><b>Maximum</b></td><td>Vnější i vnitřní</td><td>např. <b>56 m</b> (28+28)</td></tr></table>
+   <div class="dbl"><b>Opiš velké číslo.</b> Nenásob ho ani nepůl. V Maximu už jsou obě strany sečtené a Domoveo samo nic nenásobí.</div>
+   <p>Metry jsou zaokrouhlené nahoru na celé. V Maximu se bere delší strana dvakrát.</p>
+   <p><b>Červený rámeček</b> = díly, které máš zadat do <b>Volné položky</b> i s cenou.</p>
+   <p><b>Zkopírovat poznámku</b> → vlož do poznámky u zakázky. Když pak změníš rozsah nebo okno, zkopíruj ji znovu.</p>
+   <p><b>Kontrola na závěr:</b> porovnej cenu v Domoveu s cenou tady. Když nesedí, mrkni nejdřív na metry, kusy, slevu a díly ve Volné položce.</p>
+  </div></details>
+
+  <details class="pro" data-v="cenik"><summary>💰 Ceník<em>tady jsi</em></summary><div class="body">
+   <p>Otevřeš ho kdykoli tlačítkem <b>Kč</b> nahoře. <i>← Zpět</i> tě vrátí přesně tam, kde jsi byl(a).</p>
+   <p>Nahoře je <b>hledání</b>, zkus třeba „převodovka“. Ceny jsou s DPH.</p>
+   <p>Ťuknutím na cenu ji změníš, ale <b>jen v tomhle zařízení</b>. Změněná cena je oranžová a výsledek na ni upozorní. Zpátky ji dáš tlačítkem <i>Vrátit původní ceny</i>.</p>
+  </div></details>
+
+  <details class="pro" data-v="arch"><summary>🗂 PDF, záloha a archiv<em>tady jsi</em></summary><div class="body">
+   <p><b>Poslat klientovi (PDF):</b> vyber jednu i víc variant. Interní poznámky v PDF nejsou.</p>
+   <p><b>Archiv:</b> ukládá se sám, drží 30 dní od poslední změny a jen v tomhle zařízení. Ukázková okna se neukládají.</p>
+   <p><b>Záloha:</b> soubor se všemi okny na Disk nebo e-mail. Na jiném zařízení ho otevřeš na úvodní obrazovce přes <i>Načíst ze zálohy</i>.</p>
+   <p><b>Vymazat celý zápis:</b> uklidí obrazovku pro dalšího klienta. Obhlídka zůstane v Archivu.</p>
+  </div></details>
+
+  <details class="pro" data-v="chy"><summary>🙈 Nejčastější chyby</summary><div class="body"><ul>
+   <li>Změřené křídlo místo celého rámu.</li>
+   <li>Dvoukřídlé okno zapsané jako jedno křídlo. Chybí pak servis i metry.</li>
+   <li>Metry v Domoveu vynásobené nebo vydělené dvěma.</li>
+   <li>Díl napsaný v Potřebném materiálu, ale nezadaný do Volné položky. V ceně pak chybí.</li>
+   <li>Zkopírovaná poznámka z jiného rozsahu, než si klient vybral.</li>
+   <li>Nový klient zapsaný do staré obhlídky.</li>
+  </ul></div></details>
+
  </div>
 </div>
 <!-- 📤 PDF PRO KLIENTA -->
@@ -588,7 +705,7 @@ function speech(list,okItems){
 function show(v){
   view=v;["vStart","vList","vEdit","vRes","vCenik","vArch"].forEach(function(id){$(id).hidden=true});
   $({start:"vStart",list:"vList",edit:"vEdit",res:"vRes",cenik:"vCenik",arch:"vArch"}[v]).hidden=false;
-  $("btnBackTop").hidden=!(v==="edit"||v==="res"||v==="cenik"||v==="arch");
+  $("btnBackTop").hidden=!(v==="edit"||v==="res"||v==="cenik"||v==="arch");$("btnCenikTop").hidden=v==="cenik";
   renderHeader();renderBar();
   if(v==="start")renderStart();if(v==="list")renderList();if(v==="edit")renderEdit();if(v==="res")renderRes();if(v==="cenik")renderCenik();if(v==="arch")renderArch();
   window.scrollTo(0,0);
@@ -807,11 +924,12 @@ function renderPro(sc){
   var tc=typeCounts();
   ["kridlo","balkon","vchod","posuv"].forEach(function(t){if(tc[t])h+='<div class="kv"><span>'+TYPE[t]+'</span><b class="num">'+tc[t]+'<small> ks</small></b></div>'});
   var ss=sealSum(sc);
-  if(!ss.length){var oz=ozN(sc);h+=oz?'<div class="kv"><span>Oživení těsnění</span><b class="num">'+oz+'<small> ks</small></b></div>':'<div class="kv"><span>Těsnění</span><b>bez výměny</b></div>'}
+  if(!ss.length){var oz=ozN(sc);h+=oz?'<div class="kv"><span>Oživení těsnění</span><b class="num">'+oz+'<small> ks</small></b></div><div class="dbl">⚠ Oživení zadej na <b>kusy křídel: '+oz+'</b>, ne na metry. Těsnění se v Minimu nemění.</div>':'<div class="kv"><span>Těsnění</span><b>bez výměny</b></div>'}
   else{
     ss.forEach(function(p){
       h+='<div class="kv"><span>Těsnění – '+MAT[p.mat]+' → kolonka Těsnění</span><b>'+SIDE_NM[sc===1?"both":"out"]+'<br><span class="num">'+p.Tc+'<small> m</small></span>'+(sc===1?' <span class="half">('+p.half+'+'+p.half+')</span>':'')+'</b></div>';
       if(sc===1)h+='<div class="dbl">⚠ Do Domovea zadej <b>celých '+p.Tc+' m</b> (vnější + vnitřní dohromady) – appka už metry sama nenásobí'+(p.oc!==p.ic?' <span class="m">· skutečně vnější '+p.oc+' m, vnitřní '+p.ic+' m</span>':'')+'.</div>';
+      if(sc===2)h+='<div class="dbl">⚠ Do Domovea zadej stranu <b>Vnější</b> a <b>'+p.Tc+'&nbsp;m</b>. Nic nenásob – vnitřní těsnění se v Optimu nemění, jen se ošetří silikonem.</div>';
     });
   }
   var needs=ok.filter(function(i){return (i.need||"").trim()}).map(function(i){return i.label+": "+i.need.trim().replace(/\s*\n\s*/g,", ")});
@@ -907,8 +1025,28 @@ $("btnDemo").addEventListener("click",function(){
     {id:uid(),label:"Okno 5",type:"kridlo",mat:"plast",ks:1,w:"",h:"",rok:"",troj:false,nar:false,note:"klient nechtěl",skip:true,c:{}}
   ],scope:1,sleva:0,created:Date.now()};persist();show("res");toast("Načtena ukázka – smažete ji v seznamu oken");
 });
-$("btnBackTop").addEventListener("click",function(){if(view==="arch"){show(archBack==="list"&&S?"list":"start")}else if(view==="cenik"){show(S&&cenikBack==="list"?"list":(S?"list":"start"))}else if(view==="edit"&&draft&&JSON.stringify(draft)!==draftOrig){if(confirm("„"+(draft.label||"Okno")+"“ není uložené.\nZahodit změny a odejít?"))show("list")}else show("list")});
+$("btnBackTop").addEventListener("click",function(){if(view==="arch"){show(archBack==="list"&&S?"list":"start")}else if(view==="cenik"){leaveCenik()}else if(view==="edit"&&draft&&JSON.stringify(draft)!==draftOrig){if(confirm("„"+(draft.label||"Okno")+"“ není uložené.\nZahodit změny a odejít?"))show("list")}else show("list")});
 
+
+/* ---------- ❓ Návod a ceník odkudkoli ---------- */
+function openNav(){
+  var o=$("navOv"),cur=null;
+  Array.prototype.forEach.call(o.querySelectorAll("details"),function(d){var h=d.dataset.v===view;d.open=h;d.classList.toggle("here",h);if(h)cur=d});
+  o.hidden=false;document.body.style.overflow="hidden";o.scrollTop=0;
+  if(cur)setTimeout(function(){o.scrollTo({top:cur.getBoundingClientRect().top+o.scrollTop-80,behavior:"smooth"})},60);
+}
+function closeNav(){$("navOv").hidden=true;document.body.style.overflow=""}
+$("btnNavod").addEventListener("click",openNav);$("navClose").addEventListener("click",closeNav);
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("navOv").hidden)closeNav()});
+var cenikScroll=0;
+$("btnCenikTop").addEventListener("click",function(){cenikBack=view;cenikScroll=window.scrollY;show("cenik")});
+function leaveCenik(){
+  var b=cenikBack,o=draftOrig;
+  if(b==="edit"&&!draft)b="list";
+  if((b==="list"||b==="res"||b==="edit")&&!S)b="start";
+  show(b);if(b==="edit")draftOrig=o; /* rozepsané okno zůstává „neuložené“ */
+  window.scrollTo(0,cenikScroll);cenikScroll=0;
+}
 
 /* ---------- 🗂 Archiv (30 dní) + 📤 záloha ---------- */
 var AKEY="obhlidka.archiv.v1",ADAYS=30,archBack="start",MARK="===== ZALOHA PRO NACTENI DO APPKY (neupravovat) =====";
