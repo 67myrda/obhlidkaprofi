@@ -272,6 +272,7 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
 .btn-top b{color:var(--accent);font-size:18px}
 .btn-top span{font-weight:600;font-size:15px}
 @media (max-width:579px){.btn-top span,#btnBackTop .bt{display:none}header.top{gap:6px}header.top h1{font-size:17.5px}header.top .dot{display:none}#btnBackTop{min-width:44px;padding:0 10px;min-height:44px;font-size:20px}}
+.dbl.st{background:var(--z-bg);color:var(--z)}
 .nv-q{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:19px;display:inline-flex;align-items:center;justify-content:center;flex:none}
 .nv-h{display:block;font-size:18px;margin-bottom:6px}
 .nv ol,.nv ul{margin:0;padding-left:22px}.nv li{margin:6px 0;font-size:15.5px;line-height:1.45}
@@ -437,19 +438,19 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
    <p><b>Jeden zápis = jedno celé okno</b> i s rámem, ať má křídel kolik chce. Máš víc úplně stejných oken? Zapiš jedno a zvyš <i>Počet stejných kusů</i>.</p>
    <p><b>Typ</b> určuje cenu servisu, <b>materiál</b> řádek pro těsnění.</p>
    <p><b>Kontroly 1–5:</b> vlevo v pořádku, uprostřed opotřebené, vpravo špatné. Stačí vyplnit jednu. Omyl zrušíš druhým ťuknutím.</p>
-   <div class="dbl"><b>Pozor, hodnocení nemění cenu.</b> Je to podklad pro rozhovor s klientem. Jediná výjimka: klika <b>Poškozená</b> přidá do Optima a Maxima výměnu kličky.</div>
+   <div class="dbl"><b>Pozor, hodnocení nemění cenu.</b> Pomáhá ti poznat, který rozsah klientovi nabídnout. Jediná výjimka: klika <b>Poškozená</b> přidá do Optima a Maxima výměnu kličky.</div>
    <p><b>Lepené × nelepené:</b> cenu nemění, ale technik podle toho ví, co ho čeká. Lepené rozumnou silou nevytáhneš. Nové okno začíná jako <b>nelepené</b>, po <i>Uložit + další</i> se přenese poslední volba.</p>
-   <p><b>Poznámka pro technika:</b> co má vědět navíc. Samotné hodnocení kontrol se do textu pro technika nepřenáší, důležitou závadu sem napiš slovy.</p>
-   <p><b>Potřebný materiál:</b> díly navíc (pant, nůžky, převodovka…). Appka je <b>nepočítá do ceny</b>, jen je červeně připomene pro Volnou položku. Cenu dílu najdeš pod <b>Kč</b>.</p>
+   <p><b>Poznámka pro technika:</b> co má vědět navíc. Hodnocení kontrol se do ní nepřenáší, stav si technik posoudí sám.</p>
+   <p><b>Potřebný materiál:</b> díly navíc (pant, nůžky, převodovka…). Appka je <b>nepočítá do ceny</b>, jen je připomene. Přidáš je až v Domoveu, po přepisu obhlídky.</p>
    <p><b>Neprohlédnuto → další:</b> k oknu ses nedostal(a). Zůstane v seznamu, ale nepočítá se. Tlačítko vidíš, dokud nevyplníš první kontrolu.</p>
   </div></details>
 
   <details class="pro" data-v="mer"><summary>📏 Měření a počet křídel</summary><div class="body">
    <p><b>Měř celý rám</b>, ne křídlo. V centimetrech. Číslo nad 500 appka bere jako milimetry a sama ho převede.</p>
    <p><b>Počet křídel</b> = kolik částí má tohle jedno okno. Dvoukřídlé okno = <b>2</b>, servis se pak počítá dvakrát.</p>
-   <table><tr><th>Dvoukřídlé okno 150 × 150 cm</th><th>Vnější těsnění</th><th>Vnitřní těsnění</th></tr>
-    <tr><td><b>Pevný sloupek</b><br>uprostřed po otevření zůstane příčka</td><td>9 m</td><td>9 m</td></tr>
-    <tr><td><b>Štulp</b><br>po otevření obou křídel je otvor úplně volný</td><td>6 m</td><td>9 m</td></tr></table>
+   <table><tr><th>Dvoukřídlé okno 150 × 150 cm</th><th>Vnější těsnění</th><th>Vnitřní těsnění</th><th>Maximum</th></tr>
+    <tr><td><b>Pevný sloupek</b><br>uprostřed po otevření zůstane příčka</td><td>9 m</td><td>9 m</td><td><b>18 m</b></td></tr>
+    <tr><td><b>Štulp</b><br>po otevření obou křídel je otvor úplně volný</td><td>6 m</td><td>9 m</td><td><b>15 m</b></td></tr></table>
    <p>Pod rozměry hned vidíš spočítané metry. Když vypadají divně, zkontroluj počet křídel.</p>
    <p><b>Nadrozměr</b> (křídlo širší než 130 cm nebo těžké trojsklo) a <b>vyšší náročnost</b> appka jen vypíše pro Domoveo. Cenu v Obhlídce nemění.</p>
   </div></details>
@@ -481,7 +482,7 @@ input.need{border:2px solid var(--bad)!important;background:var(--bad-bg)!import
     <tr><td><b>Optimum</b></td><td>Vnější</td><td>např. <b>28 m</b></td></tr>
     <tr><td><b>Maximum</b></td><td>Vnější i vnitřní</td><td>např. <b>56 m</b> (28+28)</td></tr></table>
    <div class="dbl"><b>Opiš velké číslo.</b> Nenásob ho ani nepůl. V Maximu už jsou obě strany sečtené a Domoveo samo nic nenásobí.</div>
-   <p>Metry jsou zaokrouhlené nahoru na celé. V Maximu se bere delší strana dvakrát.</p>
+   <p>Metry jsou zaokrouhlené nahoru na celé. V Maximu se sečte vnější a vnitřní strana. U štulpových oken je vnější kratší, appka to sama napíše do přepisu i do poznámky.</p>
    <p><b>Červený rámeček</b> = díly, které máš zadat do <b>Volné položky</b> i s cenou.</p>
    <p><b>Zkopírovat poznámku</b> → vlož do poznámky u zakázky. Když pak změníš rozsah nebo okno, zkopíruj ji znovu.</p>
    <p><b>Kontrola na závěr:</b> porovnej cenu v Domoveu s cenou tady. Když nesedí, mrkni nejdřív na metry, kusy, slevu a díly ve Volné položce.</p>
@@ -620,11 +621,11 @@ function sealSum(sc){
       So+=o;Si+=n;if(i.lep)L+=o+n;else N+=o+n;
     });
     var T=L+N;if(T<1e-6)return;
-    var oc=Math.ceil(So-1e-9),ic=Math.ceil(Si-1e-9),half=0,Tc;
-    /* Maximum: 2× delší strana, zaokrouhlená nahoru. Do Domovea se zadává celý součet za obě strany (potvrdil Myrda 1. 1. 2027) */
-    if(sc===1){half=Math.max(oc,ic);Tc=2*half}else Tc=oc;
+    var oc=Math.ceil(So-1e-9),ic=Math.ceil(Si-1e-9),Tc=oc+ic,st=0;
+    /* Maximum: skutečný součet vnější + vnitřní, každá strana zaokrouhlená nahoru; u štulpu je vnější kratší (rozhodl Myrda 1. 1. 2027). Do Domovea se zadává celý součet. */
+    S.items.forEach(function(i){if(!isOut(i)&&i.mat===mt&&stulp(i))st+=i.ks||1});
     var lc=Math.min(Tc,Math.ceil(L-1e-9));
-    out.push({mat:mt,T:T,Tc:Tc,half:half,oc:oc,ic:ic,lep:lc,nel:Tc-lc});
+    out.push({mat:mt,T:T,Tc:Tc,oc:oc,ic:ic,st:st,lep:lc,nel:Tc-lc});
   });
   return out;
 }
@@ -639,6 +640,7 @@ function calc(k,sl){
 }
 function typeCounts(){var o={};allOffers().forEach(function(x){if(x.kind==="servis")o[x.type]=(o[x.type]||0)+x.n});return o}
 function klCount(sc){return allOffers().filter(function(o){return o.kind==="klicka"&&inScope(o,sc)}).reduce(function(a,o){return a+o.n},0)}
+function stTxt(n){return n+" "+plural(n,"štulpové okno","štulpová okna","štulpových oken")}
 function scopeLines(sc){
   var out=[],tc=typeCounts(),parts=[],ex=S.items.filter(function(i){return i.ex&&!isSkip(i)}).length;
   ["kridlo","balkon","vchod","posuv"].forEach(function(t){if(tc[t])parts.push(TYPE_PL[t]+' <b class="n">'+tc[t]+' ks</b>')});
@@ -646,7 +648,7 @@ function scopeLines(sc){
   var ss=sealSum(sc);
   if(!ss.length){var oz=ozN(sc);out.push(oz?'<b class="v">Oživení těsnění</b>: <b class="n">'+oz+' '+plural(oz,"křídlo","křídla","křídel")+'</b> <span class="m">· bez výměny</span>':'<b class="v">Těsnění</b>: <span class="m">bez výměny · ošetřit silikonem</span>')}
   else{
-    ss.forEach(function(p){out.push('<b class="v">Vyměnit '+(sc===1?"vnější i vnitřní":"vnější")+' těsnění</b> – '+MAT[p.mat]+': <b class="n">'+p.Tc+' m</b>'+(sc===1?' <span class="m">('+p.half+'+'+p.half+')</span>':''))});
+    ss.forEach(function(p){out.push('<b class="v">Vyměnit '+(sc===1?"vnější i vnitřní":"vnější")+' těsnění</b> – '+MAT[p.mat]+': <b class="n">'+p.Tc+' m</b>'+(sc===1?' <span class="m">('+p.oc+'+'+p.ic+')</span>':''))});
     if(sc===2)out.push('<b class="v">Vnitřní těsnění</b>: <span class="m">bez výměny · ošetřit silikonem</span>');
   }
   var kl=klCount(sc);if(kl)out.push('<b class="v">Vyměnit kličku</b>: <b class="n">'+kl+' ks</b>');
@@ -927,9 +929,10 @@ function renderPro(sc){
   if(!ss.length){var oz=ozN(sc);h+=oz?'<div class="kv"><span>Oživení těsnění</span><b class="num">'+oz+'<small> ks</small></b></div><div class="dbl">⚠ Oživení zadej na <b>kusy křídel: '+oz+'</b>, ne na metry. Těsnění se v Minimu nemění.</div>':'<div class="kv"><span>Těsnění</span><b>bez výměny</b></div>'}
   else{
     ss.forEach(function(p){
-      h+='<div class="kv"><span>Těsnění – '+MAT[p.mat]+' → kolonka Těsnění</span><b>'+SIDE_NM[sc===1?"both":"out"]+'<br><span class="num">'+p.Tc+'<small> m</small></span>'+(sc===1?' <span class="half">('+p.half+'+'+p.half+')</span>':'')+'</b></div>';
-      if(sc===1)h+='<div class="dbl">⚠ Do Domovea zadej <b>celých '+p.Tc+' m</b> (vnější + vnitřní dohromady) – appka už metry sama nenásobí'+(p.oc!==p.ic?' <span class="m">· skutečně vnější '+p.oc+' m, vnitřní '+p.ic+' m</span>':'')+'.</div>';
+      h+='<div class="kv"><span>Těsnění – '+MAT[p.mat]+' → kolonka Těsnění</span><b>'+SIDE_NM[sc===1?"both":"out"]+'<br><span class="num">'+p.Tc+'<small> m</small></span>'+(sc===1?' <span class="half">('+p.oc+'+'+p.ic+')</span>':'')+'</b></div>';
+      if(sc===1)h+='<div class="dbl">⚠ Do Domovea zadej <b>celých '+p.Tc+' m</b> (vnější + vnitřní dohromady) – appka už metry sama nenásobí'+'.</div>';
       if(sc===2)h+='<div class="dbl">⚠ Do Domovea zadej stranu <b>Vnější</b> a <b>'+p.Tc+'&nbsp;m</b>. Nic nenásob – vnitřní těsnění se v Optimu nemění, jen se ošetří silikonem.</div>';
+      if(p.st)h+='<div class="dbl st">🪟 Zakázka obsahuje <b>'+stTxt(p.st)+'</b>. '+(sc===1?'Vnější těsnění je u štulpu kratší, proto '+p.oc+'&nbsp;+&nbsp;'+p.ic+'&nbsp;m. ':'Vnější těsnění jde u štulpu jen po obvodu rámu, proto je metrů méně. ')+'Metry jsou výsledné, nic nepřepočítávej.</div>';
     });
   }
   var needs=ok.filter(function(i){return (i.need||"").trim()}).map(function(i){return i.label+": "+i.need.trim().replace(/\s*\n\s*/g,", ")});
@@ -995,7 +998,8 @@ function noteText(){
   var ss=sealSum(sc);
   if(!ss.length){var oz=ozN(sc);L.push(oz?"Oživení těsnění: "+oz+" ks (všechna křídla), bez výměny":"Těsnění: bez výměny (ošetřit silikonem)")}
   else{
-    ss.forEach(function(p){L.push("Výměna "+(sc===1?"vnějšího i vnitřního":"vnějšího")+" těsnění – "+MAT[p.mat]+": "+p.Tc+" m"+(sc===1?" ("+p.half+"+"+p.half+")":""));L.push((ss.length>1?MAT[p.mat].toUpperCase()+": ":"")+"LEPENÉ "+p.lep+" M · NELEPENÉ "+p.nel+" M")});
+    ss.forEach(function(p){L.push("Výměna "+(sc===1?"vnějšího i vnitřního":"vnějšího")+" těsnění – "+MAT[p.mat]+": "+p.Tc+" m"+(sc===1?" ("+p.oc+"+"+p.ic+")":""));L.push((ss.length>1?MAT[p.mat].toUpperCase()+": ":"")+"LEPENÉ "+p.lep+" M · NELEPENÉ "+p.nel+" M")});
+    var stN=ss.reduce(function(a,p){return a+p.st},0);if(stN)L.push("Obsahuje "+stTxt(stN)+" – vnější těsnění je kratší, metry jsou výsledné");
     if(sc===2)L.push("Vnitřní těsnění: bez výměny (ošetřit silikonem)");
   }
   var kl=klCount(sc);if(kl)L.push("Výměna kličky: "+kl+" ks");
